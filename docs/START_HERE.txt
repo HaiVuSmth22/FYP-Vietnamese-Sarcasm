@@ -1,0 +1,24 @@
+Vietnamese sarcasm detection
+Annotation snapshot v1
+
+Start with Batch 01
+Keep the archive private. Each annotator gets their own Excel file and the same V3 guidelines. Both people independently label all 2,500 comments. Filter column B to one batch at a time. Each batch has 250 comments. The IDs and order are identical in both files. Use the original ID to match decisions.
+
+Use columns E, F and G for label, confidence and notes. Read the comment first. When context is needed, both annotators should follow the same procedure in V3. Column D opens the source video. Use the title and description first, then the same relevant segment if needed. Record the context used. For missing essential context use Uncertain and explain. Add a note for low confidence and difficult humour decisions. Preserve independent workbooks before discussing decisions. Calculate agreement on independent labels before resolving disagreements. Uncertain is for annotation only. Follow V3 for exclusions from the final binary analysis.
+
+Private research files
+Use main_dataset_2500.csv in Python with UTF-8-SIG and string columns. Use the Excel workbooks for annotation. Opening a raw CSV directly in Excel can interpret comments beginning with = as formulas. The workbooks store comments as literal strings. Preserve an untouched snapshot and keep private data out of public Git history.
+
+Selection
+The 2,495 approved rows plus the five replacements from the main review reproduce the QC235 CSV checksum recorded by the collector. Of 2,500 main rows, 224 were marked Remove. I set aside the 16 repetitive count-only updates listed by the collector (numbers followed by “k rồi ngon”). Other wording variants remain subject to the original decisions. I retained all 90 approved sports reserves. One blank reserve decision was excluded. No manual decisions have been overwritten.
+
+The supplementary review had 181 Keep and 119 Remove. I selected 150 of the 181 proportionally by topic, using largest-remainder allocation. Within each topic I ranked IDs by SHA-256 of v1|42|select| followed by the comment ID. The lowest hashes were selected. I used the same procedure with order in place of select to shuffle all 2,500 records before assigning IDs. No labels or sarcasm predictions were used. The 31 unused approvals are separate.
+
+The decision log covers the main QC235 rows, reserves and supplementary candidates. Earlier historical rejections are in the existing project logs. Unflagged means the original automatic checks did not require a human review decision. The video links have been checked for correct structure and matching video IDs. Live availability and overlap with the four pilot datasets have not been verified. Check overlap before making experimental splits. Record any later exclusions without modifying the annotation snapshot.
+
+Reproducibility
+With Python and openpyxl, this example rebuilds the data files and decision log from the same source versions. Adjust the paths for local filenames. The Excel annotation files are already provided. Use an empty output directory. Leave Python assertions enabled.
+
+python rebuild.py --main main_comments_candidates_qc235.csv --review "final_manual_review(1).xlsx" --new supplementary_candidates.csv --decisions "supplementary_review(2).xlsx" --report supplementary_collection_report.json --out rebuilt
+
+Compare the dataset checksum with dataset_summary.json.

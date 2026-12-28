@@ -20,6 +20,8 @@ venv/
 /data/qc/
 /data/annotated/
 /data/final/
+/data/pilots/
+Vietnamese_Sarcasm_Annotation_2500_v1.zip
 /annotation/pilot_results/
 /annotation/agreement_results/
 /results/predictions/
@@ -30,6 +32,7 @@ venv/
 /runs/
 /wandb/
 
-# System files
+# Excel lock files and system files
+~$*
 .DS_Store
 Thumbs.db
