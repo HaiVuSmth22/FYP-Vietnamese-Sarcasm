@@ -17,6 +17,7 @@ venv/
 # Private source data, labels, and model predictions
 /data/raw/
 /data/cleaned/
+/data/qc/
 /data/annotated/
 /data/final/
 /annotation/pilot_results/
